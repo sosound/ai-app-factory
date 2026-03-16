@@ -1,0 +1,68 @@
+name: autonomous-cycle
+
+on:
+  schedule:
+    - cron: "0 */8 * * *"
+  workflow_dispatch:
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Make scripts executable
+        run: |
+          chmod +x .claude/hooks/protect-files.sh
+          chmod +x scripts/run_checks.sh
+
+      - name: Run one Claude cycle
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Read:
+            - CLAUDE.md
+            - ops/policies.md
+            - ops/backlog.json
+            - ops/scorecard.json
+            - ops/last_run.md
+
+            Run exactly one autonomous cycle.
+
+            Requirements:
+            1. Use the researcher subagent proactively.
+            2. Select exactly one candidate with expected_score >= 0.80.
+            3. Create or update apps/<slug>/SPEC.md before implementation.
+            4. Use the builder subagent proactively.
+            5. Use the qa subagent proactively.
+            6. Run ./scripts/run_checks.sh apps/<slug>.
+            7. Update ops/scorecard.json, ops/backlog.json, and ops/last_run.md.
+            8. If checks pass, commit on a new branch and open exactly one PR.
+            9. If checks fail or confidence is low, do not open a PR; write a clear failure report into ops/last_run.md.
+
+            Additional rules:
+            - Default to static HTML/CSS/JS unless clearly justified otherwise.
+            - Keep scope minimal.
+            - Stop at pull request.
+          claude_args: |
+            --max-turns 20
+            --model claude-sonnet-4-6
+            --append-system-prompt "Follow CLAUDE.md strictly. Prefer low-maintenance utility products."
+

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "c001",
+    "slug": "room-material-estimator",
+    "title": "Room Material Estimator",
+    "problem": "Given room dimensions and board or panel size, estimate quantity, waste, and total material cost.",
+    "user": "Small contractor or DIY user",
+    "inputs": ["room length", "room width", "material size", "unit price", "waste percentage"],
+    "outputs": ["required quantity", "estimated waste", "total cost"],
+    "monetization": "Professional utility value is obvious",
+    "evidence_notes": [
+      "clear numeric input/output",
+      "can be fully offline",
+      "no account needed"
+    ],
+    "status": "new"
+  },
+  {
+    "id": "c002",
+    "slug": "tile-layout-calculator",
+    "title": "Tile Layout Calculator",
+    "problem": "Estimate tile count, waste, boxes needed, and total cost from room size and tile dimensions.",
+    "user": "Installer or homeowner",
+    "inputs": ["room dimensions", "tile dimensions", "tiles per box", "box price", "waste percentage"],
+    "outputs": ["tile count", "boxes needed", "total cost"],
+    "monetization": "Users save time and avoid purchase mistakes",
+    "evidence_notes": [
+      "simple flow",
+      "strong utility framing",
+      "easy QA"
+    ],
+    "status": "new"
+  },
+  {
+    "id": "c003",
+    "slug": "unit-price-breakdown-tool",
+    "title": "Unit Price Breakdown Tool",
+    "problem": "Compare suppliers by converting pack size and price into consistent unit pricing.",
+    "user": "Ops or purchasing user",
+    "inputs": ["supplier entries", "pack quantity", "pack price", "target unit"],
+    "outputs": ["normalized unit price", "best option", "savings comparison"],
+    "monetization": "Clear business value for small teams",
+    "evidence_notes": [
+      "offline",
+      "copyable results",
+      "low build cost"
+    ],
+    "status": "new"
+  }
+]

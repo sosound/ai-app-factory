@@ -1,0 +1,32 @@
+{
+  "c001": {
+    "status": "new",
+    "demand_clarity": 0.0,
+    "monetization_clarity": 0.0,
+    "build_speed": 0.0,
+    "maintenance_cost": 0.0,
+    "policy_risk": 0.0,
+    "expected_score": 0.0,
+    "last_result": ""
+  },
+  "c002": {
+    "status": "new",
+    "demand_clarity": 0.0,
+    "monetization_clarity": 0.0,
+    "build_speed": 0.0,
+    "maintenance_cost": 0.0,
+    "policy_risk": 0.0,
+    "expected_score": 0.0,
+    "last_result": ""
+  },
+  "c003": {
+    "status": "new",
+    "demand_clarity": 0.0,
+    "monetization_clarity": 0.0,
+    "build_speed": 0.0,
+    "maintenance_cost": 0.0,
+    "policy_risk": 0.0,
+    "expected_score": 0.0,
+    "last_result": ""
+  }
+}
