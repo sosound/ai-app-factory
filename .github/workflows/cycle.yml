@@ -5,13 +5,15 @@ on:
     - cron: "0 */8 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  id-token: write
+
 jobs:
   cycle:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      pull-requests: write
-      issues: write
 
     steps:
       - name: Checkout
@@ -65,4 +67,3 @@ jobs:
             --max-turns 20
             --model claude-sonnet-4-6
             --append-system-prompt "Follow CLAUDE.md strictly. Prefer low-maintenance utility products."
-
